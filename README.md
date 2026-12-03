@@ -91,6 +91,16 @@ The command-line front end is `run(argv, io)` in `src/cli.ts`. The package does 
 
 Exit codes: `0` no errors, `1` errors found or warnings with `--strict`, `2` unreadable file, invalid JSON, invalid configuration, input error or usage error. The file size is checked against 5 MiB before parsing.
 
+## Agent skill
+
+`skill/mcp-schema-lint/` is an agent skill (`SKILL.md` plus references and a script) for Claude Code, Codex and Cursor. It lints a saved `tools/list` JSON file with the same ten rules and the same token estimate, using only Python 3 and its standard library, so it needs neither Node.js nor an npm install. Copy the folder into your agent's skills directory and ask the agent to review your MCP tool definitions, or run it directly:
+
+```sh
+python3 skill/mcp-schema-lint/scripts/lint_tools.py tools.json --strict
+```
+
+It reads one local file and makes no network calls. The scope is the same as the library: it reports findings and suggestions and does not resolve `$ref`.
+
 ## Security
 
 The threat model and the limits of the input handling are described in [docs/SECURITY.md](docs/SECURITY.md).
