@@ -87,7 +87,14 @@ MCP Inspector is an interactive debugger for connecting to a server and calling 
 
 ## CLI
 
-The command-line front end is `run(argv, io)` in `src/cli.ts`. The package does not declare a `bin` entry, so the command is invoked from code with the arguments `FILE [--format text|json] [--strict] [--config FILE] [--max-tool-tokens N]`.
+Run it from a clone of this repository:
+
+```sh
+npm ci && npm run build
+node dist/bin.js tools.json --format text
+```
+
+Arguments: `FILE [--format text|json] [--strict] [--config FILE] [--max-tool-tokens N]`, where `FILE` is a saved `tools/list` result. The `bin` field of `package.json` points at `dist/bin.js`.
 
 Exit codes: `0` no errors, `1` errors found or warnings with `--strict`, `2` unreadable file, invalid JSON, invalid configuration, input error or usage error. The file size is checked against 5 MiB before parsing.
 
